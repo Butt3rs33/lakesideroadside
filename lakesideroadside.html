@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lakeside Roadside | 24/7 Roadside Assistance Erie PA</title>
+  <meta name="description" content="24/7 roadside assistance in Erie County, PA. Battery testing and replacement, jump starts, tire changes, lockouts and fuel delivery. $50 per job plus mileage after 10 miles from our business location. Call or text 814-464-3751.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0e1a;
+      --surface: #121826;
+      --accent: #ffb020;
+      --accent-2: #3b82f6;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      position: relative;
+    }
+    /* Fixed background with the superhero mascot image at low opacity */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('https://raw.githubusercontent.com/Butt3rs33/lakesideroadside/main/supa.jpg'); /* Superhero mascot background */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0.18; /* Adjust this number (0.1–0.3) to control how visible the image is behind the text */
+      z-index: -1;
+      pointer-events: none;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(10, 14, 26, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #1e293b;
+      z-index: 100;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .logo span.roadside {
+      color: var(--accent);
+    }
+    .logo-img {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+    .hero {
+      padding: 4rem 1.5rem 3rem;
+      text-align: center;
+      background: rgba(18, 24, 38, 0.6);
+    }
+    .badge {
+      display: inline-block;
+      background: #dc2626;
+      color: white;
+      font-weight: 800;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    .location {
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .sub {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 36rem;
+      margin: 0 auto 2rem;
+    }
+    .cta-hero {
+      display: inline-block;
+      background: var(--accent);
+      color: #000;
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      text-decoration: none;
+    }
+    section {
+      padding: 3.5rem 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: rgba(18, 24, 38, 0.85);
+      border-radius: 16px;
+      padding: 1.5rem;
+      border: 1px solid #1e293b;
+    }
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .img-placeholder {
+      background: #1e293b;
+      border-radius: 12px;
+      height: 180px;
+      margin: 1rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 1rem;
+    }
+    .caption {
+      font-style: italic;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+    .about p {
+      margin-bottom: 1rem;
+      max-width: 40rem;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .pricing-box {
+      background: rgba(18, 24, 38, 0.9);
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      max-width: 28rem;
+      margin: 0 auto;
+    }
+    .price {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 0.5rem 0;
+    }
+    .testimonials {
+      display: grid;
+      gap: 1rem;
+    }
+    .testimonial {
+      background: rgba(18, 24, 38, 0.85);
+      padding: 1.5rem;
+      border-radius: 12px;
+      border-left: 4px solid var(--accent);
+    }
+    .cta-final {
+      text-align: center;
+      background: rgba(18, 24, 38, 0.7);
+      padding: 4rem 1.5rem;
+    }
+    .cta-final h2 {
+      font-size: 2.5rem;
+    }
+    .big-phone {
+      display: inline-block;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-decoration: none;
+      margin: 1rem 0;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid #1e293b;
+      background: rgba(10, 14, 26, 0.8);
+    }
+    .floating-call {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--accent);
+      color: #000;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(255, 176, 32, 0.4);
+      z-index: 200;
+    }
+    @media (min-width: 768px) {
+      .floating-call { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <div class="logo-img">⚡</div>
+      LAKESIDE <span class="roadside">ROADSIDE</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="badge">OPEN 24/7</div>
+    <div class="location">Erie County, PA</div>
+    <h1>Stuck on the side of the road, at home, or running late?</h1>
+    <p class="sub">Whether you’re late for work, getting the kids to school, or dealing with something else that can’t wait, call or text and I’ll get you moving again.</p>
+    <a href="tel:8144643751" class="cta-hero">Call 814-464-3751</a>
+  </section>
+
+  <section>
+    <h2>What We Do</h2>
+    <div class="services">
+      <div class="card">
+        <h3>Battery Testing & Replacement</h3>
+        <p>We test it on the spot and, if it's done, install a new one right where you're parked. We also do ground wire and terminal replacements when needed.</p>
+        <img src="https://raw.githubusercontent.com/Butt3rs33/lakesideroadside/main/705270181_988366500821742_7840260006572710794_n.jpg" alt="Battery testing, replacement, and terminal work" style="width: 100%; height: 240px; object-fit: cover; border-radius: 12px; margin: 1rem 0;">
+        <p class="caption">If it won't hold a charge, I'll tell you straight. Test it, swap it, fix the terminals or ground wire if that's the real problem, haul the old one away, and you're rolling again.</p>
+      </div>
+      <div class="card">
+        <h3>Jump Starts</h3>
+        <p>Dead battery, no problem. We'll get you started and back on the road in minutes.</p>
+        <img src="https://raw.githubusercontent.com/Butt3rs33/lakesideroadside/main/739620938_122113883529358770_2258348228409978961_n.jpg" alt="Jump start in progress" style="width: 100%; height: 240px; object-fit: cover; border-radius: 12px; margin: 1rem 0;">
+        <p class="caption">Erie winters eat batteries. Cables on, engine turns over, and you're back on the road before your coffee gets cold.</p>
+      </div>
+      <div class="card">
+        <h3>Tire Changes & Repairs</h3>
+        <p>Flats fixed or swapped on cars, RVs and trailers, wherever you're stuck.</p>
+        <img src="https://raw.githubusercontent.com/Butt3rs33/lakesideroadside/main/749208063_122116432725358770_9040590131386403587_n.jpg" alt="Changing a tire on a camper on the highway" style="width: 100%; height: 240px; object-fit: cover; border-radius: 12px; margin: 1rem 0;">
+        <p class="caption">Cars, RVs, or trailers — a flat is a flat. I've got the gear to get you rolling again.</p>
+      </div>
+      <div class="card">
+        <h3>Lockouts</h3>
+        <p>Keys locked inside? We'll get you back in fast, without damaging your vehicle. Cars, trucks, and semis.</p>
+        <img src="https://raw.githubusercontent.com/Butt3rs33/lakesideroadside/main/818553880_122131573653358770_6420206947875192335_n.jpg" alt="Lockout service" style="width: 100%; height: 240px; object-fit: cover; border-radius: 12px; margin: 1rem 0;">
+      </div>
+      <div class="card">
+        <h3>Fuel Delivery</h3>
+        <p>Ran on empty? We bring enough gas to get you to the next station.</p>
+        <img src="https://raw.githubusercontent.com/Butt3rs33/lakesideroadside/main/1000006190.jpg" alt="Fuel delivery service" style="width: 100%; height: 240px; object-fit: cover; border-radius: 12px; margin: 1rem 0;">
+        <p class="caption">Out of gas on the side of the road or in a parking lot — I’ll bring enough to get you going again.</p>
+      </div>
+      <div class="card">
+        <h3>Battery Reconditioning & Recycling</h3>
+        <p>Got an old battery sitting in the garage? Car, truck, motorcycle, lawn mower or boat, I'll take it off your hands and pay cash for lead-acid batteries.</p>
+        <img src="https://raw.githubusercontent.com/Butt3rs33/lakesideroadside/main/705293824_988369764154749_4328392548873689302_n.jpg" alt="Old batteries collected for recycling" style="width: 100%; height: 240px; object-fit: cover; border-radius: 12px; margin: 1rem 0;">
+      </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <h2>About Chris</h2>
+    <img src="https://raw.githubusercontent.com/Butt3rs33/lakesideroadside/main/493262273_673832155608513_5703882088981535872_n.jpg" alt="Chris working on a vehicle" style="max-width: 500px; width: 100%; border-radius: 16px; margin: 0 auto 1.5rem; display: block;">
+    <p>Lakeside Roadside is Chris Krasniewski, a local Erie operator with 15 years of roadside experience. He started out as a AAA-certified battery technician at Peterson Towing and has been running his own roadside service ever since.</p>
+    <p>Thousands of unlocks, flat changes and jump starts later, he still treats every call like it's his own family stuck on the shoulder. You get a real person who shows up, explains what's wrong and fixes it right.</p>
+    <p>No call center and no runaround. It's one local, family-run business that answers the phone at 3 AM just like it does at 3 PM.</p>
+  </section>
+
+  <section>
+    <h2>All of Erie County. All day, all night.</h2>
+    <p style="text-align: center; max-width: 36rem; margin: 0 auto; color: var(--muted);">Whether you're on I-90, at Presque Isle, at a parking lot on Peach Street or out on a back road in the county, we come to you. We're out 24 hours a day, 7 days a week, holidays included.</p>
+  </section>
+
+  <section>
+    <div class="pricing-box">
+      <h2 style="margin-bottom: 0.5rem;">Simple pricing. No surprises.</h2>
+      <div class="price">$50</div>
+      <p style="font-weight: 600; margin-bottom: 1rem;">per job, plus mileage after 10 miles from our business location</p>
+      <p style="color: var(--muted);">You'll know the price before we roll. There are no hidden fees and no membership needed. We take cards and mobile payments through Square.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Invoices & Insurance Reimbursement</h2>
+    <div style="max-width: 40rem; margin: 0 auto; text-align: left;">
+      <p style="margin-bottom: 1rem;">Every job comes with a clear, professional invoice. It lists the service performed, the vehicle, location, and total so you have exactly what you need for your records or to submit to an insurance company.</p>
+      <p style="margin-bottom: 1rem;">If you carry roadside assistance through your insurance (State Farm, Progressive, USAA, Erie Insurance, or similar), call me first. Many plans will reimburse you for service from an independent provider like Lakeside Roadside. You get help right away, then submit the invoice for reimbursement.</p>
+      <p style="margin-bottom: 1rem;">I understand that not everyone can cover the cost on the spot. If your situation is tight right now, I can bill you and you can pay me once your insurance reimburses you. No pressure, no runaround — just a local operator who knows how things work in real life.</p>
+      <p>You’re dealing with enough already when you’re stuck. My goal is to get you moving again and make the paperwork as simple as possible afterward.</p>
+      <div style="margin-top: 2rem; text-align: center;">
+        <p style="font-weight: 600; margin-bottom: 0.75rem;">Example Invoice</p>
+        <img src="https://raw.githubusercontent.com/Butt3rs33/lakesideroadside/main/sample%20invoice.jpg" alt="Example Lakeside Roadside invoice" style="max-width: 100%; height: auto; border-radius: 12px; border: 1px solid #1e293b; box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>A History of Roadside Assistance in Erie County</h2>
+    <div style="max-width: 48rem; margin: 0 auto; text-align: left; line-height: 1.7;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/7/74/1910Ford-T.jpg" alt="Early 1910 Ford Model T" style="width: 100%; max-width: 600px; border-radius: 12px; margin: 0 auto 1.5rem; display: block;">
+      <p>Erie County’s relationship with the automobile began almost as soon as the horseless carriage appeared on American roads. From the early 1900s onward, local motorists organized to push for better roads, safer driving, and practical help when vehicles broke down. That tradition—rooted in mutual aid and local knowledge—continues today through motor clubs, insurance programs, and independent roadside providers serving the lake-effect winters, I-90/I-79 corridors, and industrial traffic that define northwest Pennsylvania.</p>
+      
+      <h3 style="margin: 1.5rem 0 0.75rem; font-size: 1.3rem;">Early Roads and the Arrival of the Automobile</h3>
+      <p>Long before cars, Erie County’s roads were shaped by colonial and early American needs. The French cut a road from Presque Isle to Fort Le Boeuf (Waterford) in 1753. After the American Revolution, settlers and companies opened routes such as the Buffalo Road (later U.S. 20), Ridge Road, Lake Road, and the Erie and Waterford Turnpike. These dirt and gravel thoroughfares served wagons, stages, and later early automobiles, but they were poorly suited to the new machines.</p>
+      <p>Automobiles arrived in Erie in the late 1890s and early 1900s. By the first years of the twentieth century the number of cars in the city was rising quickly. Local newspapers documented dealerships, early ownership, and growing public interest. The increase in vehicles created demand for organization among enthusiasts.</p>
+      
+      <h3 style="margin: 1.5rem 0 0.75rem; font-size: 1.3rem;">The Erie Motor Club</h3>
+      <p>Local motorists began meeting informally around 1906. Key early participants included Robert Jarecki, J. B. Arbuckle, and Wm. G. Walker. An earlier motor club effort had appeared around 1904; the formal organization that became the Erie Motor Club received its charter in December 1915. Its stated purpose was to promote interest in automobiles and driving.</p>
+      <p>The club’s primary focus was the condition of roads throughout Erie County. Members were encouraged to identify problem stretches and push for improvements. It also ran safety campaigns, informed citizens about new state and local laws, and held an annual car show each January. These activities reflected the national pattern of early motor clubs: part social, part advocacy, and part practical mutual support for drivers facing unreliable early automobiles and primitive roads.</p>
+      
+      <img src="https://cdn4.picryl.com/photo/1918/01/01/auto-accident-8-1024.jpg" alt="Early 1910s automobile" style="width: 100%; max-width: 500px; border-radius: 12px; margin: 1.5rem auto; display: block;">
+      
+      <h3 style="margin: 1.5rem 0 0.75rem; font-size: 1.3rem;">Statewide and National Motor Club Development</h3>
+      <p>The American Automobile Association (AAA) was founded on March 4, 1902, in Chicago when nine motor clubs joined forces. At the time only about 23,000 cars operated in the United States compared with millions of horses. Early goals centered on better roads, reasonable vehicle laws, and reduced accidents.</p>
+      <p>Pennsylvania followed quickly. On March 1, 1906, six automobile clubs with roughly 750 members formed the Pennsylvania Motor Federation in Philadelphia. In 1907 it became the Pennsylvania Division of AAA. The Federation advocated for improved highways, maps, touring information, and later emergency assistance.</p>
+      <p>AAA-affiliated emergency road service developed in the mid-1910s. The Automobile Club of St. Louis is often credited with launching an early “First Aid Corps” of motorcyclists in 1915 that patrolled roads and aided stranded drivers. The idea spread rapidly through AAA clubs. Around the same time, Ernest Holmes developed the first practical tow truck, professionalizing vehicle recovery.</p>
+      <p>In the Erie region, the local motor club structure connected to the broader AAA network. Today AAA East Central maintains an office at 6660 Peach Street. The Peach Street location held a grand reopening of an expanded facility in 2022.</p>
+      
+      <h3 style="margin: 1.5rem 0 0.75rem; font-size: 1.3rem;">The Evolution of Roadside Assistance</h3>
+      <p>What began as informal mutual aid among club members matured into organized roadside service. Early motorists needed help with frequent breakdowns, flats, fuel shortages, and lockouts on poor roads. Clubs contracted with garages and later professional operators. By the 1920s–1930s, AAA clubs systematically offered emergency road service, maps, and travel information.</p>
+      <p>Insurance companies eventually added roadside options. Erie Insurance, founded in Erie on April 20, 1925, by H. O. Hirt and O. G. Crawford, built a reputation around service. Its Emergency Road Service coverage dispatches help for battery issues, flats, lockouts, fuel delivery, and more. The company remains headquartered in Erie.</p>
+      <p>Independent local operators have always filled gaps left by membership programs. Family garages and dedicated roadside businesses in Erie and surrounding communities handled both club dispatches and pay-per-use calls. Winter conditions on the lake plain, industrial freight, and the I-90/I-79 interchange have long required reliable local response.</p>
+      
+      <h3 style="margin: 1.5rem 0 0.75rem; font-size: 1.3rem;">The Modern Landscape</h3>
+      <p>Today motorists in Erie County can draw on AAA East Central membership, Erie Insurance’s Emergency Road Service, other insurer programs, and independent providers. Local operators continue the hands-on tradition that began with early club members identifying bad roads and helping one another. Services range from battery jumps and tire changes to lockouts, fuel delivery, and more—exactly the same core needs that prompted the first motor clubs more than a century ago.</p>
+      
+      <h3 style="margin: 1.5rem 0 0.75rem; font-size: 1.3rem;">Conclusion</h3>
+      <p>The history of roadside assistance and motor clubs in Erie County is a local chapter of a national story: drivers organizing for better roads, safer travel, and practical help when technology failed. From the informal meetings of 1906 and the 1915 Erie Motor Club charter, through Pennsylvania’s early AAA Federation and the professionalization of emergency service, to today’s mix of regional clubs, hometown insurance, and independent technicians, the same impulse remains—keeping people moving safely across northwest Pennsylvania’s roads and weather.</p>
+      <p>Local knowledge, whether from a century-old club’s road reports or a modern technician familiar with lake-effect snow and industrial corridors, has always been the decisive factor. That continuity is what makes roadside assistance in Erie County more than a commodity; it is part of the region’s transportation heritage.</p>
+      
+      <div style="margin-top: 2rem; text-align: center;">
+        <button id="sources-toggle" style="background: var(--accent); color: #000; border: none; padding: 0.75rem 1.5rem; border-radius: 999px; font-weight: 700; cursor: pointer; font-size: 1rem;">Site Sources</button>
+        <div id="sources-content" style="display: none; margin-top: 1.5rem; text-align: left; background: rgba(18, 24, 38, 0.9); padding: 1.5rem; border-radius: 12px; border: 1px solid #1e293b;">
+          <h3 style="margin-bottom: 1rem;">Sources</h3>
+          <p><strong>Primary Local & Regional Sources</strong></p>
+          <ul style="margin: 0.5rem 0 1rem 1.25rem; color: var(--muted);">
+            <li>Journal of Erie Studies, Fall 1975 (Vol. 4, No. 2): “The Early Automobile and Its Influence on Erie, Pennsylvania, 1896–1920” by Laura Ann Grotzinger (key source for the Erie Motor Club’s founding, activities, and road advocacy; draws on Erie Daily Times reporting and club minutes).</li>
+            <li>Erie Daily Times contemporary articles (early 1900s), cited within the Journal of Erie Studies article (e.g., January 1906 coverage of early club meetings).</li>
+            <li>Pennsylvania AAA Federation historical materials — formation of the Pennsylvania Motor Federation on March 1, 1906, in Philadelphia and its later role as the Pennsylvania Division of AAA.</li>
+            <li>Local business and address records identifying the Erie County Motor Club / AAA presence at 420 West 6th Street, Erie (later the United Way building on the site of the former Charles M. Reed Jr. mansion).</li>
+            <li>News coverage of the AAA East Central office at 6660 Peach Street, including the 2022 grand reopening of the expanded branch.</li>
+            <li>Erie Insurance corporate history — founding on April 20, 1925, by H.O. Hirt and O.G. Crawford, and its Emergency Road Service program.</li>
+          </ul>
+          <p><strong>National & Broader Context Sources</strong></p>
+          <ul style="margin: 0.5rem 0 1rem 1.25rem; color: var(--muted);">
+            <li>AAA national timelines and histories (including AAA Exchange timeline, AAA Northeast history pages, and Wikipedia’s American Automobile Association entry).</li>
+            <li>Historical accounts of the development of emergency road service, particularly the Automobile Club of St. Louis “First Aid Corps” (1915) and Ernest Holmes’ development of the practical tow truck (mid-to-late 1910s).</li>
+            <li>Pennsylvania House Resolutions and related documents honoring the Pennsylvania AAA Federation.</li>
+          </ul>
+          <p><strong>Supporting / Background Materials</strong></p>
+          <ul style="margin: 0.5rem 0 0 1.25rem; color: var(--muted);">
+            <li>County historical works (e.g., Samuel P. Bates’ History of Erie County, Pennsylvania and related 19th/early 20th-century county histories for early road development).</li>
+            <li>Contemporary business directories and news items confirming AAA East Central’s service area.</li>
+            <li>General secondary sources on the early motor club movement in the United States.</li>
+          </ul>
+          <p style="margin-top: 1rem; font-size: 0.9rem;">These materials informed the historical section. The Journal of Erie Studies article and the Pennsylvania AAA Federation / Erie Insurance histories were the strongest local anchors.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Lakeside Roadside Performance Testimonials</h2>
+    <div class="testimonials">
+      <div class="testimonial">
+        <strong>Tanisha J. ★★★★★</strong>
+        <p style="margin-top: 0.75rem;">When I tell you these last few months have taken me through more than I could ever put into words, I mean it. Losing a child and losing my grandmother have been two of the hardest things I’ve ever had to endure. It feels like every time I turn around, something else happens. And now, my car — which I lovingly call my second baby — has been giving me a hard time, too.</p>
+        <p style="margin-top: 0.75rem;">Just when I thought I couldn’t take another thing, I went to start my car, and it wouldn’t start. I had to get to work, and once again, Chris came to my rescue. When I tell you this man shows up EVERY single time he says he will, I mean that from the bottom of my heart. No excuses, no hesitation, just there when I need him.</p>
+        <p style="margin-top: 0.75rem;">Words truly cannot express how much his kindness, dependability, and willingness to help have meant to me. He has been nothing short of a guardian angel throughout these last few weeks.</p>
+        <p style="margin-top: 0.75rem;">Chris, thank you for always showing up, for being someone I can count on, and for never making me feel like I’m facing these moments alone. A simple thank you will never feel like enough, but please know how much I appreciate you. Sometimes God sends people into our lives right when we need them most, and I truly believe you are one of those people.</p>
+        <p style="margin-top: 0.75rem; font-style: italic;">Thank you for showing up, Chris. It means more than you’ll ever know ❤️</p>
+      </div>
+      <div class="testimonial">
+        <strong>Reverend G. ★★★★★</strong>
+        <p style="margin-top: 0.75rem;">This morning, I locked myself out of my house and my car. Being a passive church I needed to get to church so I called a member to pick me up. After church, I returned home and called roadside. I was told the service attendant will be to my house in an hour. I was surprised when within 15 minutes he was here. He introduced himself and opened the car. He was professional, encouraging and had a nice caring attitude. I gave you a five ranking, however, would’ve given him higher if possible. I would recommend his service to anyone and I thank roadside for sending him to assist me. What a wonderful gentleman he was.</p>
+      </div>
+      <div class="testimonial">
+        <strong>James D. ★★★★★</strong>
+        <p style="margin-top: 0.75rem;">It was my birthday weekend I was on my way to Buffalo going eastbound when I caught a flat tire, Chris came in less than 15 minutes which only left me in a very serious situation surrounding on the side of a highway with two children in the car that was very thankful for his service and getting us up and going back on the road to make it back home safely..10/10 for service!!</p>
+      </div>
+      <div class="testimonial">
+        <strong>Brooke B. ★★★★★</strong>
+        <p style="margin-top: 0.75rem;">I called Chris asked him how much he would charge to pull my van out of the mud in my yard he threw out a price that was definitely in my budget, came extremely quickly and showed up very professional and prepared to take on the job it only took him 5 minutes or less.</p>
+        <p style="margin-top: 0.75rem;">I now refer any of my friends who need roadside assistance to him as he's affordable and will likely get the job done quickly.</p>
+      </div>
+      <div class="testimonial">
+        <strong>Jennifer B. ★★★★★</strong>
+        <p style="margin-top: 0.75rem;">Did a few things for me. Changed my auxiliary battery, brought me gas. Quick and easy. Great service. Highly recommend.</p>
+      </div>
+      <div class="testimonial">
+        <strong>Nick L. ★★★★★</strong>
+        <p style="margin-top: 0.75rem;">Quick easy personable</p>
+      </div>
+      <div class="testimonial">
+        <strong>Joseph C. ★★★★★</strong>
+        <p style="margin-top: 0.75rem;">Chris is very courteous and community driven. I've used his service's personally and he also helped my neighbor in need at no cost, great young business owner !</p>
+      </div>
+      <div class="testimonial">
+        <strong>Brian S. ★★★★★</strong>
+        <p style="margin-top: 0.75rem;">I was locked out of my vehicle in the middle of a snowstorm, the response time was impressive. Thank you!</p>
+      </div>
+      <div class="testimonial">
+        <strong>Paul C. ★★★★★</strong>
+        <p style="margin-top: 0.75rem;">Have used the services multiple times for fog lamps, battery service and tire help. Chris is responsive and professional. Does what he says he will. Highly recommend</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-final">
+    <h2>Need help right now?</h2>
+    <a href="tel:8144643751" class="big-phone">814-464-3751</a>
+    <p>Call or text anytime, day or night.</p>
+  </section>
+
+  <footer>
+    <div style="margin-bottom: 0.5rem;">⚡ Lakeside Roadside</div>
+    Lakeside Roadside · 814-464-3751 · lakesideroadside.net<br>
+    © 2026 Lakeside Roadside. All rights reserved.
+  </footer>
+
+  <a href="tel:8144643751" class="floating-call">📞</a>
+
+  <!-- Lightbox -->
+  <div id="lightbox" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:9999; justify-content:center; align-items:center; cursor:pointer;">
+    <img id="lightbox-img" style="max-width:90%; max-height:90%; border-radius:8px;">
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    document.querySelectorAll('img').forEach(img => {
+      img.style.cursor = 'pointer';
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightbox.style.display = 'flex';
+      });
+    });
+
+    lightbox.addEventListener('click', () => {
+      lightbox.style.display = 'none';
+    });
+
+    // Sources toggle
+    const sourcesToggle = document.getElementById('sources-toggle');
+    const sourcesContent = document.getElementById('sources-content');
+    sourcesToggle.addEventListener('click', () => {
+      if (sourcesContent.style.display === 'none' || sourcesContent.style.display === '') {
+        sourcesContent.style.display = 'block';
+        sourcesToggle.textContent = 'Hide Sources';
+      } else {
+        sourcesContent.style.display = 'none';
+        sourcesToggle.textContent = 'Site Sources';
+      }
+    });
+  </script>
+</body>
+</html>
